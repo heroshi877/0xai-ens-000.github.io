@@ -131,7 +131,7 @@
     "qs": "^6.17.1",
     "underscore": "^1.13.8",
     "elliptic": "^6.6.1",
-    "tar": "^7.5.24",
+    "tar": "^8.1.6",
     "mocha": {
       "minimatch": "^3.1.5"
     },
@@ -160,6 +160,13 @@
     },
     "@myetherwallet/mewconnect-web-client": {
       "web3": "^1.10.4"
+    },
+    "browserslist": "^4.28.7",
+    "@svgr/plugin-svgo": {
+      "svgo": "^2.8.4"
+    },
+    "is-svg": {
+      "fast-xml-parser": "^5.12.1"
     }
   }
 }
