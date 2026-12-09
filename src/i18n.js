@@ -1,11 +1,11 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import Backend from 'i18next-xhr-backend'
+import Backend from 'i18next-http-backend'
 const localStorage = window.localStorage
 const defaultLanguage = localStorage.getItem('language')
 
 i18n
-  // learn more: https://github.com/i18next/i18next-xhr-backend
+  // learn more: https://github.com/i18next/i18next-http-backend
   .use(Backend)
   // connect with React
   .use(initReactI18next)
@@ -14,7 +14,7 @@ i18n
     debug: true,
     lng: defaultLanguage ? defaultLanguage : 'en',
     fallbackLng: 'en',
-    whitelist: [
+    supportedLngs: [
       'en',
       'cn',
       'ja',

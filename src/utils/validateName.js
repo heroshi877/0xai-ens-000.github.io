@@ -1,6 +1,6 @@
 import { normalize } from '@ensdomains/eth-ens-namehash'
 import { validate } from '@ensdomains/ens-validation'
-import { addressUtils } from '@0xproject/utils'
+import { isAddress } from '@ethersproject/address'
 
 function isEncodedLabelhash(hash) {
   return hash.startsWith('[') && hash.endsWith(']') && hash.length === 66
@@ -28,7 +28,7 @@ export const parseSearchTerm = (term, validTld) => {
     }
 
     return 'unsupported'
-  } else if (addressUtils.isAddress(term)) {
+  } else if (isAddress(term)) {
     return 'address'
   } else {
     //check if the search term is actually a tld

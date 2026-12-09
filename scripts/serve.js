@@ -10,8 +10,8 @@ if (type === 'start') {
   config = configFactory('development')
 } else if (type === 'build') {
   defaults = rewire('react-scripts/scripts/build.js')
-  configFactory = defaults.__get__('configFactory')
-  config = configFactory('production')
+  // build.js keeps its config in a const, so patch that object in place
+  config = defaults.__get__('config')
 }
 
 const webpack = defaults.__get__('webpack')
@@ -64,6 +64,4 @@ config.ignoreWarnings = [/Failed to parse source map/]
 
 if (type === 'start') {
   defaults.__set__('configFactory', () => config)
-} else if (type === 'build') {
-  defaults.__set__('config', config)
 }
